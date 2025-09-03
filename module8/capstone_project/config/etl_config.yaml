@@ -1,0 +1,33 @@
+logging:
+  log_file_name: etl_process.log
+  log_dir: /Users/anld/DevRepos/etl-python-course/etl-training/module8/capstone_project/logs
+  log_level: DEBUG
+extractor:
+  sales_file_path: /Users/anld/DevRepos/etl-python-course/etl-training/module8/capstone_project/input/sales_data.csv
+  extract_db_path: /Users/anld/DevRepos/etl-python-course/etl-training/module8/capstone_project/input/products.db
+  openlibrary_subjects_api_url: https://openlibrary.org/subjects/
+  openlibrary_authors_api_url: https://openlibrary.org/authors/
+  api_timeout_seconds: 15
+  subject_categories:
+  - architecture
+  - art_instruction
+  - art_history
+  - dance
+  - design
+  - fashion
+  - film
+  - graphic_design
+  - music
+  - music_theory
+  - painting
+  - photography
+  api_limit_per_subject: 2
+loader:
+  output_csv_path: /Users/anld/DevRepos/etl-python-course/etl-training/module8/capstone_project/output/output_check.csv
+  load_db_path: /Users/anld/DevRepos/etl-python-course/etl-training/module8/capstone_project/output/book_sales.db
+  output_dir: /Users/anld/DevRepos/etl-python-course/etl-training/module8/capstone_project/output
+pipeline_control:
+  api_retries: 5
+  api_retry_delay_seconds: 5
+  retry_attempts_load_data: 3
+  delay_load_data: 1
